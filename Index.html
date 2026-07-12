@@ -1,0 +1,1658 @@
+<!DOCTYPE html>
+<html lang="th" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ดินแดนเวทมนตร์แห่งมุมและเส้นขนาน - Disney Math Adventure</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts (Sarabun & Prompt) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;600;700&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Prompt', 'Sarabun', sans-serif;
+            background: radial-gradient(circle at center, #1e1b4b 0%, #0f172a 100%);
+            overflow-x: hidden;
+        }
+        .magic-glow {
+            box-shadow: 0 0 20px rgba(251, 191, 36, 0.4), inset 0 0 10px rgba(251, 191, 36, 0.2);
+        }
+        .holo-glow {
+            box-shadow: 0 0 25px rgba(6, 182, 212, 0.5);
+            background: rgba(15, 23, 42, 0.85);
+            border: 2px solid rgba(6, 182, 212, 0.6);
+            backdrop-filter: blur(12px);
+        }
+        .disney-gradient {
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 50%, #db2777 100%);
+        }
+        .sparkle {
+            position: absolute;
+            pointer-events: none;
+            background: white;
+            border-radius: 50%;
+            animation: floatSparkle 3s infinite ease-in-out;
+        }
+        @keyframes floatSparkle {
+            0%, 100% { transform: translateY(0px) scale(0.5); opacity: 0.3; }
+            50% { transform: translateY(-20px) scale(1.2); opacity: 1; }
+        }
+        .bounce-gentle {
+            animation: bounceGentle 4s infinite ease-in-out;
+        }
+        @keyframes bounceGentle {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+    </style>
+</head>
+<body class="text-slate-100 min-h-full flex flex-col justify-between relative selection:bg-purple-500 selection:text-white">
+
+    <!-- Sparkle Particles Container -->
+    <div id="sparkle-container" class="absolute inset-0 overflow-hidden pointer-events-none z-0"></div>
+
+    <!-- Floating Audio Control & Header Info -->
+    <div class="w-full max-w-7xl mx-auto px-4 py-3 flex justify-between items-center relative z-10">
+        <div class="flex items-center space-x-2 bg-slate-900/60 backdrop-blur border border-slate-700/50 px-4 py-2 rounded-full">
+            <span class="inline-block w-3 h-3 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span class="text-xs font-semibold text-slate-300">คณิตศาสตร์ ป.4 : มุมและเส้นขนาน</span>
+        </div>
+        <button id="btn-toggle-sound" onclick="toggleMute()" class="w-10 h-10 rounded-full bg-slate-800 border border-amber-400/50 text-amber-400 flex items-center justify-center hover:bg-slate-700 transition active:scale-95 shadow-md">
+            <i id="sound-icon" class="fa-solid fa-volume-high"></i>
+        </button>
+    </div>
+
+    <!-- Main Game Screens Container -->
+    <main class="flex-grow flex items-center justify-center py-6 px-4 relative z-10 w-full max-w-5xl mx-auto">
+
+        <!-- SCREEN 1: LOGIN (NAME INPUT) -->
+        <div id="screen-login" class="w-full max-w-md bg-slate-900/80 border-2 border-purple-500/30 rounded-3xl p-8 backdrop-blur-xl relative shadow-2xl">
+            <div class="absolute -top-12 left-1/2 transform -translate-x-1/2">
+                <div class="w-24 h-24 disney-gradient rounded-full flex items-center justify-center shadow-lg border-4 border-amber-400">
+                    <i class="fa-solid fa-wand-magic-sparkles text-4xl text-amber-300 animate-pulse"></i>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12 mb-8">
+                <h1 class="text-3xl font-bold tracking-wide disney-gradient bg-clip-text text-transparent drop-shadow-sm mb-2">Disney Math</h1>
+                <p class="text-slate-300 text-sm">ยินดีต้อนรับสู่ดินแดนแห่งมุมและเส้นขนานอันแสนวิเศษ</p>
+            </div>
+
+            <div class="space-y-5">
+                <div>
+                    <label class="block text-sm font-medium text-slate-300 mb-2">
+                        <i class="fa-solid fa-sparkles text-amber-400 mr-1"></i> กรอกชื่อนักเรียนเวทมนตร์เพื่อเข้าเล่น:
+                    </label>
+                    <input type="text" id="player-name-input" placeholder="พิมพ์ชื่อของคุณที่นี่..." 
+                        class="w-full px-5 py-4 bg-slate-800/80 border-2 border-slate-700 rounded-2xl text-white text-center text-lg placeholder-slate-500 focus:outline-none focus:border-amber-400 focus:ring-2 focus:ring-amber-400/20 transition-all duration-300">
+                </div>
+
+                <button onclick="handleLogin()" 
+                    class="w-full py-4 px-6 disney-gradient text-white font-bold text-lg rounded-2xl hover:brightness-110 active:scale-[0.98] transition-all duration-200 shadow-lg shadow-purple-500/20 border-b-4 border-purple-800">
+                    <i class="fa-solid fa-door-open mr-2"></i> ก้าวสู่ประตูดินแดนเวทมนตร์
+                </button>
+            </div>
+
+            <!-- Developer Credit Footer in Login -->
+            <div class="mt-8 pt-6 border-t border-slate-800 text-center text-xs text-slate-400">
+                <p class="font-semibold text-amber-400/80">พัฒนาโดย ผศ.ดร.กำธร คงอรุณ</p>
+                <p class="mt-1">สตรีมมิ่งบทเรียน & คลังสุ่มคณิตศาสตร์ ป.4</p>
+            </div>
+        </div>
+
+        <!-- SCREEN 2: LOBBY -->
+        <div id="screen-lobby" class="hidden w-full max-w-4xl grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="md:col-span-3 text-center mb-4">
+                <h2 class="text-2xl font-bold text-slate-100">สวัสดี, <span id="lobby-player-name" class="text-amber-400"></span> ✨</h2>
+                <p class="text-slate-400 text-sm">พร้อมสำหรับบทเรียนและการผจญภัยหรือยัง? โปรดเลือกขั้นตอนการเดินทางของคุณ</p>
+            </div>
+
+            <!-- Card 1: บทเรียนคณิตศาสตร์ -->
+            <div class="bg-gradient-to-br from-indigo-950 to-indigo-900/60 border border-indigo-500/30 rounded-3xl p-6 flex flex-col justify-between hover:border-indigo-400/60 transition duration-300 shadow-xl">
+                <div>
+                    <div class="w-14 h-14 bg-indigo-500/20 rounded-2xl flex items-center justify-center text-indigo-400 text-2xl mb-4">
+                        <i class="fa-solid fa-book-open-reader"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-100 mb-2">1. เรียนรู้ห้องเวทมนตร์</h3>
+                    <p class="text-indigo-200/80 text-sm leading-relaxed">ศึกษาทบทวนเรื่อง ส่วนประกอบของมุม ชนิดของมุม และเส้นขนาน สำหรับชั้น ป.4 ให้เข้าใจแจ่มแจ้งก่อนประลองฝีมือ</p>
+                </div>
+                <button onclick="switchScreen('screen-lesson')" class="mt-6 w-full py-3 bg-indigo-600 hover:bg-indigo-500 text-white font-semibold rounded-xl transition">
+                    <i class="fa-solid fa-graduation-cap mr-2"></i> เข้าสู่หน้าบทเรียน
+                </button>
+            </div>
+
+            <!-- Card 2: วิธีการเข้าเล่นเกม -->
+            <div class="bg-gradient-to-br from-fuchsia-950 to-fuchsia-900/60 border border-fuchsia-500/30 rounded-3xl p-6 flex flex-col justify-between hover:border-fuchsia-400/60 transition duration-300 shadow-xl">
+                <div>
+                    <div class="w-14 h-14 bg-fuchsia-500/20 rounded-2xl flex items-center justify-center text-fuchsia-400 text-2xl mb-4">
+                        <i class="fa-solid fa-circle-info"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-100 mb-2">2. วิธีการผจญภัย</h3>
+                    <p class="text-fuchsia-200/80 text-sm leading-relaxed">อ่านคำอธิบายกติกา รูปแบบโหมดผู้เล่นเดี่ยว โหมดแบทเทิ้ลหลายทีมอย่างละเอียด เพื่อชัยชนะอันยิ่งใหญ่!</p>
+                </div>
+                <button onclick="switchScreen('screen-how-to')" class="mt-6 w-full py-3 bg-fuchsia-600 hover:bg-fuchsia-500 text-white font-semibold rounded-xl transition">
+                    <i class="fa-solid fa-scroll mr-2"></i> อ่านคู่มือการเล่น
+                </button>
+            </div>
+
+            <!-- Card 3: เริ่มต้นเกม -->
+            <div class="bg-gradient-to-br from-amber-950 to-amber-900/60 border border-amber-500/30 rounded-3xl p-6 flex flex-col justify-between hover:border-amber-400/60 transition duration-300 shadow-xl">
+                <div>
+                    <div class="w-14 h-14 bg-amber-500/20 rounded-2xl flex items-center justify-center text-amber-400 text-2xl mb-4">
+                        <i class="fa-solid fa-crown"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-100 mb-2">3. สู่ดินแดนท้าทาย</h3>
+                    <p class="text-amber-200/80 text-sm leading-relaxed">เลือกระหว่างลุยเดี่ยวประลองเวลา หรือเลือกแบ่งทีมตอบคำถาม แย่งชิงเกียรติบัตรรางวัลพระราชวังดิสนีย์</p>
+                </div>
+                <div class="mt-6 grid grid-cols-2 gap-2">
+                    <button onclick="openSingleSetup()" class="py-3 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold rounded-xl transition text-sm">
+                        <i class="fa-solid fa-user mr-1"></i> เล่นคนเดียว
+                    </button>
+                    <button onclick="openBattleSetup()" class="py-3 bg-pink-600 hover:bg-pink-500 text-white font-bold rounded-xl transition text-sm">
+                        <i class="fa-solid fa-users mr-1"></i> แบทเทิ้ล
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- SCREEN 3: LESSON SCREEN -->
+        <div id="screen-lesson" class="hidden w-full max-w-4xl bg-slate-900/90 border border-indigo-500/30 rounded-3xl p-8 backdrop-blur-lg shadow-2xl">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center border-b border-indigo-500/20 pb-4 mb-6">
+                <div>
+                    <h2 class="text-2xl font-bold text-indigo-300"><i class="fa-solid fa-book-open mr-2"></i>บทเรียนเวทมนตร์: เรื่องมุมและเส้นขนาน</h2>
+                    <p class="text-slate-400 text-sm">คณิตศาสตร์ระดับประถมศึกษาปีที่ 4</p>
+                </div>
+                <button onclick="switchScreen('screen-lobby')" class="mt-4 md:mt-0 px-4 py-2 bg-slate-800 hover:bg-slate-700 rounded-xl text-slate-300 border border-slate-700 transition">
+                    <i class="fa-solid fa-chevron-left mr-2"></i>กลับหน้าหลัก
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 overflow-y-auto max-h-[60vh] pr-2">
+                <!-- ส่วนประกอบของมุม -->
+                <div class="bg-slate-850 p-5 rounded-2xl border border-slate-800">
+                    <h3 class="text-lg font-bold text-amber-400 mb-2">1. ส่วนประกอบของมุม</h3>
+                    <p class="text-sm text-slate-300 mb-3">มุมเกิดจาก รังสีสองเส้นที่มีจุดเริ่มต้นเป็นจุดเดียวกัน จุดเริ่มต้นนั้นเรียกว่า <strong>"จุดยอดมุม"</strong> และรังสีแต่ละเส้นเรียกว่า <strong>"แขนของมุม"</strong></p>
+                    <div class="flex justify-center bg-slate-950 p-4 rounded-xl mb-2">
+                        <svg class="w-48 h-32 text-indigo-400" viewBox="0 0 200 120" fill="none" stroke="currentColor" stroke-width="4">
+                            <!-- แขนมุม 1 -->
+                            <line x1="50" y1="100" x2="180" y2="100" marker-end="url(#arrow)" />
+                            <!-- แขนมุม 2 -->
+                            <line x1="50" y1="100" x2="150" y2="20" marker-end="url(#arrow)" />
+                            <!-- สัญลักษณ์มุม -->
+                            <path d="M 80 100 A 30 30 0 0 0 72 82" fill="none" stroke="#f59e0b" stroke-width="3" />
+                            <!-- จุดยอดมุม -->
+                            <circle cx="50" cy="100" r="5" fill="#f59e0b" />
+                            <text x="30" y="105" fill="#f59e0b" font-weight="bold" font-size="12">จุดยอดมุม</text>
+                            <text x="110" y="115" fill="#94a3b8" font-size="10">แขนของมุม</text>
+                            <text x="135" y="45" fill="#94a3b8" font-size="10">แขนของมุม</text>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- ชนิดของมุม -->
+                <div class="bg-slate-850 p-5 rounded-2xl border border-slate-800">
+                    <h3 class="text-lg font-bold text-amber-400 mb-2">2. ชนิดของมุม</h3>
+                    <ul class="text-sm text-slate-300 space-y-2">
+                        <li>📏 <strong class="text-cyan-400">มุมแหลม (Acute Angle)</strong>: มีขนาดมากกว่า 0° แต่ไม่ถึง 90°</li>
+                        <li>📏 <strong class="text-emerald-400">มุมฉาก (Right Angle)</strong>: มีขนาดเท่ากับ 90° พอดี</li>
+                        <li>📏 <strong class="text-yellow-400">มุมป้าน (Obtuse Angle)</strong>: มีขนาดมากกว่า 90° แต่ไม่ถึง 180°</li>
+                        <li>📏 <strong class="text-pink-400">มุมตรง (Straight Angle)</strong>: มีขนาดเท่ากับ 180° (มีขนาด 2 เท่าของมุมฉาก)</li>
+                        <li>📏 <strong class="text-purple-400">มุมกลับ (Reflex Angle)</strong>: มีขนาดมากกว่า 180° แต่ไม่ถึง 360°</li>
+                    </ul>
+                </div>
+
+                <!-- การวัดมุม -->
+                <div class="bg-slate-850 p-5 rounded-2xl border border-slate-800">
+                    <h3 class="text-lg font-bold text-amber-400 mb-2">3. การวัดขนาดของมุม</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed mb-2">เราใช้เครื่องมืออย่าง <strong>"ไม้โพรแทรกเตอร์"</strong> (ครึ่งวงกลมหรือสี่เหลี่ยมผืนผ้า) ในการวัดขนาดมุม มีหน่วยการวัดเป็น <strong>"องศา"</strong> สัญลักษณ์แทนองศาคือ °</p>
+                    <p class="text-xs text-amber-300/80"><i class="fa-solid fa-wand-magic-sparkles mr-1"></i>ข้อสอบจะสุ่มถามค่ามุมเหล่านี้และคำนวณตามขั้นตอนคณิตศาสตร์อย่างลงตัว!</p>
+                </div>
+
+                <!-- เส้นขนาน -->
+                <div class="bg-slate-850 p-5 rounded-2xl border border-slate-800">
+                    <h3 class="text-lg font-bold text-amber-400 mb-2">4. เส้นขนาน (Parallel Lines)</h3>
+                    <p class="text-sm text-slate-300 mb-3">เส้นตรงสองเส้นที่อยู่บนระนาบเดียวกัน มี<strong>ระยะห่างเท่ากันเสมอ</strong> และไม่มีวันตัดกันเลย แม้จะลากยาวออกไปเท่าใดก็ตาม</p>
+                    <div class="flex justify-center bg-slate-950 p-4 rounded-xl">
+                        <svg class="w-48 h-20 text-emerald-400" viewBox="0 0 200 80" fill="none" stroke="currentColor" stroke-width="4">
+                            <line x1="20" y1="25" x2="180" y2="25" />
+                            <line x1="20" y1="55" x2="180" y2="55" />
+                            <!-- ระยะห่าง -->
+                            <line x1="60" y1="25" x2="60" y2="55" stroke="#ef4444" stroke-dasharray="4" stroke-width="2" />
+                            <line x1="140" y1="25" x2="140" y2="55" stroke="#ef4444" stroke-dasharray="4" stroke-width="2" />
+                            <text x="75" y="45" fill="#ef4444" font-size="10">ระยะห่างเท่ากัน</text>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SCREEN 4: HOW TO PLAY -->
+        <div id="screen-how-to" class="hidden w-full max-w-3xl bg-slate-900/95 border border-fuchsia-500/30 rounded-3xl p-8 backdrop-blur-lg shadow-2xl">
+            <div class="flex justify-between items-center border-b border-fuchsia-500/20 pb-4 mb-6">
+                <div>
+                    <h2 class="text-2xl font-bold text-fuchsia-300"><i class="fa-solid fa-scroll mr-2"></i>วิธีการและกติกาผจญภัย</h2>
+                    <p class="text-slate-400 text-sm">โปรดอ่านอย่างละเอียดเพื่อความสุขของทุกคน!</p>
+                </div>
+                <button onclick="switchScreen('screen-lobby')" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 rounded-xl text-slate-300 border border-slate-700 transition">
+                    <i class="fa-solid fa-chevron-left mr-2"></i>กลับหน้าหลัก
+                </button>
+            </div>
+
+            <div class="space-y-6 text-sm text-slate-300 leading-relaxed overflow-y-auto max-h-[60vh] pr-2">
+                <div class="bg-slate-850 p-4 rounded-xl border border-slate-800">
+                    <h3 class="text-amber-400 font-bold mb-2">🌟 โหมดเล่นคนเดียว (Single Player)</h3>
+                    <p>1. เลือกความยาก: ง่าย (โจทย์พื้นฐาน), ปานกลาง (คำนวณขั้นเดียว), ยาก (คำนวณซับซ้อนหลายขั้นตอน)</p>
+                    <p>2. เลือกระบบการประลอง:</p>
+                    <ul class="list-disc list-inside ml-4 mt-1 text-slate-400 space-y-1">
+                        <li><strong>ทำครบ 20 ข้อ</strong>: ตอบให้ครบ 20 ข้อ ระบบจะเริ่มนับเวลาเพิ่มขึ้นเรื่อยๆ เพื่อวัดว่าคุณทำลายสถิติใช้เวลาน้อยสุดเท่าใด</li>
+                        <li><strong>ตั้งเวลานับถอยหลัง</strong>: เลือกระยะเวลาระหว่าง 60, 120, 180 หรือ 300 วินาที ตอบให้มากที่สุดและทำสถิติจำนวนข้อสูงสุด</li>
+                    </ul>
+                </div>
+
+                <div class="bg-slate-850 p-4 rounded-xl border border-slate-800">
+                    <h3 class="text-pink-400 font-bold mb-2">⚔️ โหมดแบทเทิ้ล (Battle Mode)</h3>
+                    <p>1. กำหนดจำนวนทีมที่จะแข่งขันได้ตั้งแต่ 2 ถึง 4 ทีม พร้อมตั้งชื่อทีมที่ต้องการ</p>
+                    <p>2. ทุกทีมจะเริ่มต้นด้วยระดับพลังชีวิต <strong>10 HP</strong></p>
+                    <p>3. แต่ละทีมจะสลับกันตอบคำถามในระบบวนรอบ (Turn-based) ภายในช่วงเวลาที่กำหนด</p>
+                    <p>4. <strong>หากตอบถูกในเวลา</strong>: ทีมนั้นจะสามารถเลือกเป้าหมายเพื่อโจมตีฝ่ายตรงข้ามทีมใดก็ได้ ดาเมจจะทำให้เลือดทีมเป้าหมายลดลง 1 HP</p>
+                    <p>5. <strong>หากตอบผิดหรือหมดเวลา</strong>: พลังชีวิตของทีมที่ตอบจะลดลงทันที 1 HP</p>
+                    <p>6. ทีมที่เลือดลดลงจนเหลือ 0 จะตกรอบ และผู้ที่อยู่รอดเป็นทีมสุดท้ายคือผู้ชนะอันทรงเกียรติและรับใบประกาศ!</p>
+                </div>
+
+                <div class="bg-slate-850 p-4 rounded-xl border border-slate-800 text-center">
+                    <p class="text-amber-400 font-semibold mb-1"><i class="fa-solid fa-wand-magic-sparkles mr-2"></i>ระบบประมวลผลคณิตศาสตร์ Disney Hologram</p>
+                    <p class="text-xs text-slate-400">สุ่มสัญลักษณ์ ทิศทาง แขนมุม ข้อมูลมุม และการคำนวณใหม่ทุกครั้ง ไม่มีข้อที่ซ้ำซากจำเจอย่างแน่นอน!</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SCREEN 5: SETUP SINGLE PLAYER -->
+        <div id="screen-setup-single" class="hidden w-full max-w-lg bg-slate-900/95 border-2 border-amber-500/30 rounded-3xl p-8 backdrop-blur-lg shadow-2xl">
+            <h2 class="text-2xl font-bold text-center text-amber-400 mb-6"><i class="fa-solid fa-user-gear mr-2"></i>ตั้งค่าโหมดเล่นคนเดียว</h2>
+            
+            <div class="space-y-6">
+                <!-- ระดับความยาก -->
+                <div>
+                    <label class="block text-sm font-semibold text-slate-300 mb-2">1. ระดับความยาก</label>
+                    <div class="grid grid-cols-3 gap-2">
+                        <button onclick="setDifficulty('easy')" id="diff-easy" class="py-3 px-2 rounded-xl border-2 border-slate-700 bg-slate-800 font-medium text-sm transition text-slate-300">
+                            🟢 ง่าย
+                        </button>
+                        <button onclick="setDifficulty('medium')" id="diff-medium" class="py-3 px-2 rounded-xl border-2 border-slate-700 bg-slate-800 font-medium text-sm transition text-slate-300">
+                            🟡 ปานกลาง
+                        </button>
+                        <button onclick="setDifficulty('hard')" id="diff-hard" class="py-3 px-2 rounded-xl border-2 border-slate-700 bg-slate-800 font-medium text-sm transition text-slate-300">
+                            🔴 ยาก
+                        </button>
+                    </div>
+                </div>
+
+                <!-- รูปแบบการเล่น -->
+                <div>
+                    <label class="block text-sm font-semibold text-slate-300 mb-2">2. รูปแบบความท้าทาย</label>
+                    <div class="grid grid-cols-2 gap-3">
+                        <button onclick="setGameType('count20')" id="type-count20" class="py-4 px-3 rounded-2xl border-2 border-slate-700 bg-slate-800 text-sm font-semibold transition flex flex-col items-center justify-center space-y-1">
+                            <span>🕒 เล่นครบ 20 ข้อ</span>
+                            <span class="text-xs font-normal text-slate-400">ดูสถิติเวลาที่ใช้เร็วสุด</span>
+                        </button>
+                        <button onclick="setGameType('timer')" id="type-timer" class="py-4 px-3 rounded-2xl border-2 border-slate-700 bg-slate-800 text-sm font-semibold transition flex flex-col items-center justify-center space-y-1">
+                            <span>⌛ โหมดตั้งเวลา</span>
+                            <span class="text-xs font-normal text-slate-400">ตอบให้ได้จำนวนข้อมากสุด</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- ตั้งค่าเวลา (เฉพาะโหมดจับเวลา) -->
+                <div id="timer-options-container" class="hidden">
+                    <label class="block text-sm font-semibold text-slate-300 mb-2">3. เลือกเวลาท้าทาย (วินาที)</label>
+                    <div class="grid grid-cols-4 gap-2">
+                        <button onclick="setTimeLimit(60)" id="time-60" class="py-2.5 rounded-xl border-2 border-slate-700 bg-slate-800 text-sm font-semibold transition">60</button>
+                        <button onclick="setTimeLimit(120)" id="time-120" class="py-2.5 rounded-xl border-2 border-slate-700 bg-slate-800 text-sm font-semibold transition">120</button>
+                        <button onclick="setTimeLimit(180)" id="time-180" class="py-2.5 rounded-xl border-2 border-slate-700 bg-slate-800 text-sm font-semibold transition">180</button>
+                        <button onclick="setTimeLimit(300)" id="time-300" class="py-2.5 rounded-xl border-2 border-slate-700 bg-slate-800 text-sm font-semibold transition">300</button>
+                    </div>
+                </div>
+
+                <!-- ปุ่มตกลง -->
+                <div class="pt-4 flex space-x-3">
+                    <button onclick="switchScreen('screen-lobby')" class="w-1/3 py-4 bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold rounded-2xl transition border border-slate-700">
+                        ยกเลิก
+                    </button>
+                    <button onclick="startSingleGame()" class="w-2/3 py-4 disney-gradient text-white font-bold rounded-2xl hover:brightness-110 active:scale-[0.98] transition border-b-4 border-purple-800 text-center">
+                        <i class="fa-solid fa-wand-magic-sparkles mr-2"></i> เริ่มต้นผจญภัย
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- SCREEN 6: SETUP BATTLE MODE -->
+        <div id="screen-setup-battle" class="hidden w-full max-w-xl bg-slate-900/95 border-2 border-pink-500/30 rounded-3xl p-8 backdrop-blur-lg shadow-2xl">
+            <h2 class="text-2xl font-bold text-center text-pink-400 mb-6"><i class="fa-solid fa-swords mr-2"></i>ตั้งค่าโหมดศึกแบทเทิ้ลเวทมนตร์</h2>
+
+            <div class="space-y-6">
+                <!-- เลือกจำนวนทีม -->
+                <div>
+                    <label class="block text-sm font-semibold text-slate-300 mb-2">1. จำนวนทีมที่เข้าร่วมแข่งขัน</label>
+                    <div class="grid grid-cols-3 gap-2">
+                        <button onclick="setTeamCount(2)" id="team-cnt-2" class="py-3 rounded-xl border-2 border-slate-700 bg-slate-800 font-bold transition">2 ทีม</button>
+                        <button onclick="setTeamCount(3)" id="team-cnt-3" class="py-3 rounded-xl border-2 border-slate-700 bg-slate-800 font-bold transition">3 ทีม</button>
+                        <button onclick="setTeamCount(4)" id="team-cnt-4" class="py-3 rounded-xl border-2 border-slate-700 bg-slate-800 font-bold transition">4 ทีม</button>
+                    </div>
+                </div>
+
+                <!-- ใส่ชื่อทีม -->
+                <div>
+                    <label class="block text-sm font-semibold text-slate-300 mb-2">2. ตั้งชื่อทีมเวทมนตร์</label>
+                    <div id="team-names-inputs" class="space-y-3">
+                        <!-- จะอัปเดตผ่าน JS อัตโนมัติ -->
+                    </div>
+                </div>
+
+                <!-- เวลาในการตอบต่อข้อ -->
+                <div>
+                    <label class="block text-sm font-semibold text-slate-300 mb-2">3. เวลาที่กำหนดต่อข้อ (วินาที)</label>
+                    <div class="grid grid-cols-4 gap-2">
+                        <button onclick="setBattleTimer(15)" id="btimer-15" class="py-2 rounded-xl border-2 border-slate-700 bg-slate-800 text-sm font-bold transition">15 วินาที</button>
+                        <button onclick="setBattleTimer(30)" id="btimer-30" class="py-2 rounded-xl border-2 border-slate-700 bg-slate-800 text-sm font-bold transition">30 วินาที</button>
+                        <button onclick="setBattleTimer(45)" id="btimer-45" class="py-2 rounded-xl border-2 border-slate-700 bg-slate-800 text-sm font-bold transition">45 วินาที</button>
+                        <button onclick="setBattleTimer(60)" id="btimer-60" class="py-2 rounded-xl border-2 border-slate-700 bg-slate-800 text-sm font-bold transition">60 วินาที</button>
+                    </div>
+                </div>
+
+                <!-- ปุ่มควบคุม -->
+                <div class="pt-4 flex space-x-3">
+                    <button onclick="switchScreen('screen-lobby')" class="w-1/3 py-4 bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold rounded-2xl transition border border-slate-700">
+                        ยกเลิก
+                    </button>
+                    <button onclick="startBattleGame()" class="w-2/3 py-4 bg-gradient-to-r from-pink-600 to-rose-600 text-white font-bold rounded-2xl hover:brightness-110 active:scale-[0.98] transition border-b-4 border-rose-800 text-center">
+                        <i class="fa-solid fa-swords mr-2"></i> เข้าสู่สังเวียนแบทเทิ้ล
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- SCREEN 7: SINGLE PLAYER GAMEPLAY -->
+        <div id="screen-game-single" class="hidden w-full max-w-4xl flex flex-col space-y-6">
+            <!-- สถิติและการเดินทาง -->
+            <div class="bg-slate-900/80 border border-amber-500/20 rounded-2xl p-4 flex flex-col md:flex-row justify-between items-center gap-4">
+                <div class="flex items-center space-x-4">
+                    <div class="px-4 py-2 bg-slate-850 rounded-xl border border-slate-700">
+                        <span class="text-xs text-slate-400 block font-semibold">ข้อที่</span>
+                        <span class="text-xl font-bold text-amber-400" id="single-question-num">1</span>
+                    </div>
+                    <div class="px-4 py-2 bg-slate-850 rounded-xl border border-slate-700">
+                        <span class="text-xs text-slate-400 block font-semibold">โหมด / ความยาก</span>
+                        <span class="text-sm font-semibold text-cyan-400" id="single-mode-label">เล่นคนเดียว (ง่าย)</span>
+                    </div>
+                </div>
+
+                <!-- เส้นทางการผจญภัยดิสนีย์ (Journey Tracker) -->
+                <div class="flex-grow max-w-md w-full px-4">
+                    <div class="relative pt-1">
+                        <div class="flex mb-2 items-center justify-between text-xs">
+                            <span class="text-amber-400 font-semibold"><i class="fa-solid fa-house-chimney-crack mr-1"></i> จุดเริ่มต้น</span>
+                            <span class="text-cyan-400 font-semibold"><i class="fa-solid fa-fort-awesome mr-1"></i> ปราสาทดิสนีย์</span>
+                        </div>
+                        <div class="overflow-hidden h-3 text-xs flex rounded-full bg-slate-800 border border-slate-700">
+                            <div id="single-journey-bar" class="shadow-none flex flex-col text-center whitespace-nowrap text-white justify-center disney-gradient transition-all duration-500" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- นาฬิกาและสถิติคะแนน -->
+                <div class="flex items-center space-x-4">
+                    <div class="px-4 py-2 bg-slate-850 rounded-xl border border-slate-700 text-center">
+                        <span class="text-xs text-slate-400 block font-semibold">เวลาที่ใช้</span>
+                        <span id="single-timer-val" class="text-xl font-bold text-rose-400">00:00</span>
+                    </div>
+                    <div class="px-4 py-2 bg-slate-850 rounded-xl border border-slate-700 text-center">
+                        <span class="text-xs text-slate-400 block font-semibold">คะแนนสะสม</span>
+                        <span id="single-score-val" class="text-xl font-bold text-emerald-400">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- โฮโลแกรมโจทย์เวทมนตร์ (Disney Hologram Question Area) -->
+            <div class="holo-glow rounded-3xl p-8 relative overflow-hidden flex flex-col items-center justify-center min-h-[320px] transition-all duration-300">
+                <div class="absolute -right-10 -bottom-10 opacity-10 text-[180px] pointer-events-none">
+                    <i class="fa-solid fa-fort-awesome"></i>
+                </div>
+                <!-- Disney Icon Hologram Sparkle -->
+                <div class="absolute top-4 left-4 text-cyan-400 animate-pulse">
+                    <i class="fa-solid fa-wand-magic-sparkles text-xl"></i>
+                </div>
+                <div class="absolute top-4 right-4 text-pink-400 animate-pulse">
+                    <i class="fa-solid fa-sparkles text-xl"></i>
+                </div>
+
+                <!-- ตัวการ์ตูนช่วยวิเคราะห์ (ตกแต่งมุมขวาบนเล็กๆ) -->
+                <div class="text-center mb-6 max-w-2xl relative z-10">
+                    <span class="inline-block px-3 py-1 bg-cyan-500/10 border border-cyan-400/30 text-cyan-300 rounded-full text-xs font-semibold uppercase tracking-wider mb-3">คำถามคณิตศาสตร์เวทมนตร์</span>
+                    <h3 id="single-question-text" class="text-xl md:text-2xl font-bold text-white leading-relaxed drop-shadow-md">
+                        กำลังเสกคำถามคณิตศาสตร์...
+                    </h3>
+                </div>
+
+                <!-- พื้นที่อิลลัสเตรทแสดงรูปภาพ/แบบจำลองมุมแบบไดนามิก -->
+                <div id="single-question-graphic" class="mb-6 z-10 flex justify-center items-center">
+                    <!-- จะแสดง SVG ของมุมโดยยืดหยุ่นตามโจทย์และขนาดหน้าจอสัมผัส -->
+                </div>
+            </div>
+
+            <!-- คำตอบ (ตัวเลือก 4 ตัว) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <button onclick="submitAnswer(0)" id="opt-0" class="group bg-slate-900 hover:bg-slate-850 border-2 border-slate-800 hover:border-amber-400/60 p-5 rounded-2xl text-left transition duration-300 relative overflow-hidden flex items-center space-x-4">
+                    <span class="w-8 h-8 rounded-full bg-slate-800 group-hover:bg-amber-400/20 text-slate-400 group-hover:text-amber-400 font-bold flex items-center justify-center transition border border-slate-700">ก</span>
+                    <span class="text-slate-200 group-hover:text-white font-medium text-base md:text-lg" id="opt-text-0">ตัวเลือกที่ 1</span>
+                </button>
+                <button onclick="submitAnswer(1)" id="opt-1" class="group bg-slate-900 hover:bg-slate-850 border-2 border-slate-800 hover:border-amber-400/60 p-5 rounded-2xl text-left transition duration-300 relative overflow-hidden flex items-center space-x-4">
+                    <span class="w-8 h-8 rounded-full bg-slate-800 group-hover:bg-amber-400/20 text-slate-400 group-hover:text-amber-400 font-bold flex items-center justify-center transition border border-slate-700">ข</span>
+                    <span class="text-slate-200 group-hover:text-white font-medium text-base md:text-lg" id="opt-text-1">ตัวเลือกที่ 2</span>
+                </button>
+                <button onclick="submitAnswer(2)" id="opt-2" class="group bg-slate-900 hover:bg-slate-850 border-2 border-slate-800 hover:border-amber-400/60 p-5 rounded-2xl text-left transition duration-300 relative overflow-hidden flex items-center space-x-4">
+                    <span class="w-8 h-8 rounded-full bg-slate-800 group-hover:bg-amber-400/20 text-slate-400 group-hover:text-amber-400 font-bold flex items-center justify-center transition border border-slate-700">ค</span>
+                    <span class="text-slate-200 group-hover:text-white font-medium text-base md:text-lg" id="opt-text-2">ตัวเลือกที่ 3</span>
+                </button>
+                <button onclick="submitAnswer(3)" id="opt-3" class="group bg-slate-900 hover:bg-slate-850 border-2 border-slate-800 hover:border-amber-400/60 p-5 rounded-2xl text-left transition duration-300 relative overflow-hidden flex items-center space-x-4">
+                    <span class="w-8 h-8 rounded-full bg-slate-800 group-hover:bg-amber-400/20 text-slate-400 group-hover:text-amber-400 font-bold flex items-center justify-center transition border border-slate-700">ง</span>
+                    <span class="text-slate-200 group-hover:text-white font-medium text-base md:text-lg" id="opt-text-3">ตัวเลือกที่ 4</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- SCREEN 8: BATTLE MODE GAMEPLAY -->
+        <div id="screen-game-battle" class="hidden w-full max-w-5xl flex flex-col space-y-6">
+            <!-- ด้านบน: ข้อมูลการผลัดเปลี่ยนรอบและเทิร์น -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                <!-- ข้อมูลเทิร์นปัจจุบัน -->
+                <div class="md:col-span-1 bg-slate-900/90 border border-pink-500/30 rounded-2xl p-4 flex flex-col justify-center items-center text-center shadow-lg">
+                    <span class="text-xs text-slate-400 font-semibold uppercase tracking-wider mb-1">ตาของทีมคัดเลือก</span>
+                    <h3 id="battle-active-team-name" class="text-2xl font-bold text-pink-400 animate-pulse">ชื่อทีมตัวอย่าง</h3>
+                    <div class="mt-2 px-3 py-1 bg-pink-500/10 rounded-full text-xs text-pink-300 font-bold border border-pink-500/20">
+                        ผู้เล่นกำลังคิดแก้ปริศนา
+                    </div>
+                </div>
+
+                <!-- พลังชีวิตทีมทั้งหมด -->
+                <div id="battle-teams-status-container" class="md:col-span-2 grid grid-cols-2 gap-2">
+                    <!-- การ์ดพลังชีวิตทีมจะวาดผ่าน JavaScript ไดนามิก -->
+                </div>
+
+                <!-- เวลาที่เหลือต่อเทิร์น -->
+                <div class="md:col-span-1 bg-slate-900/90 border border-slate-700 rounded-2xl p-4 flex flex-col justify-center items-center text-center shadow-lg">
+                    <span class="text-xs text-slate-400 font-semibold uppercase tracking-wider mb-1">เวลาที่เหลือ</span>
+                    <span id="battle-timer-val" class="text-3xl font-extrabold text-rose-500">45</span>
+                    <span class="text-xs text-slate-500">วินาที</span>
+                </div>
+            </div>
+
+            <!-- โฮโลแกรมโจทย์สำหรับแบทเทิ้ล -->
+            <div class="holo-glow rounded-3xl p-8 relative overflow-hidden flex flex-col items-center justify-center min-h-[280px] transition-all duration-300">
+                <div class="absolute -right-10 -bottom-10 opacity-10 text-[180px] pointer-events-none text-pink-500">
+                    <i class="fa-solid fa-swords"></i>
+                </div>
+                <div class="text-center mb-6 max-w-2xl z-10">
+                    <span class="inline-block px-3 py-1 bg-pink-500/10 border border-pink-400/30 text-pink-300 rounded-full text-xs font-semibold uppercase tracking-wider mb-3">คำถามสังเวียนแบทเทิ้ล</span>
+                    <h3 id="battle-question-text" class="text-xl md:text-2xl font-bold text-white leading-relaxed drop-shadow-md">
+                        กำลังโหลดหัวข้อท้าทาย...
+                    </h3>
+                </div>
+
+                <!-- แบบจำลองกราฟิกสำหรับทีม -->
+                <div id="battle-question-graphic" class="mb-6 z-10 flex justify-center items-center"></div>
+            </div>
+
+            <!-- คำตอบแบทเทิ้ล (ตัวเลือก 4 ตัว) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <button onclick="submitBattleAnswer(0)" id="b-opt-0" class="group bg-slate-900 hover:bg-slate-850 border-2 border-slate-800 hover:border-pink-500/60 p-5 rounded-2xl text-left transition duration-300 relative overflow-hidden flex items-center space-x-4">
+                    <span class="w-8 h-8 rounded-full bg-slate-800 group-hover:bg-pink-500/20 text-slate-400 group-hover:text-pink-400 font-bold flex items-center justify-center transition border border-slate-700">ก</span>
+                    <span class="text-slate-200 group-hover:text-white font-medium text-base md:text-lg" id="b-opt-text-0">ตัวเลือก ก</span>
+                </button>
+                <button onclick="submitBattleAnswer(1)" id="b-opt-1" class="group bg-slate-900 hover:bg-slate-850 border-2 border-slate-800 hover:border-pink-500/60 p-5 rounded-2xl text-left transition duration-300 relative overflow-hidden flex items-center space-x-4">
+                    <span class="w-8 h-8 rounded-full bg-slate-800 group-hover:bg-pink-500/20 text-slate-400 group-hover:text-pink-400 font-bold flex items-center justify-center transition border border-slate-700">ข</span>
+                    <span class="text-slate-200 group-hover:text-white font-medium text-base md:text-lg" id="b-opt-text-1">ตัวเลือก ข</span>
+                </button>
+                <button onclick="submitBattleAnswer(2)" id="b-opt-2" class="group bg-slate-900 hover:bg-slate-850 border-2 border-slate-800 hover:border-pink-500/60 p-5 rounded-2xl text-left transition duration-300 relative overflow-hidden flex items-center space-x-4">
+                    <span class="w-8 h-8 rounded-full bg-slate-800 group-hover:bg-pink-500/20 text-slate-400 group-hover:text-pink-400 font-bold flex items-center justify-center transition border border-slate-700">ค</span>
+                    <span class="text-slate-200 group-hover:text-white font-medium text-base md:text-lg" id="b-opt-text-2">ตัวเลือก ค</span>
+                </button>
+                <button onclick="submitBattleAnswer(3)" id="b-opt-3" class="group bg-slate-900 hover:bg-slate-850 border-2 border-slate-800 hover:border-pink-500/60 p-5 rounded-2xl text-left transition duration-300 relative overflow-hidden flex items-center space-x-4">
+                    <span class="w-8 h-8 rounded-full bg-slate-800 group-hover:bg-pink-500/20 text-slate-400 group-hover:text-pink-400 font-bold flex items-center justify-center transition border border-slate-700">ง</span>
+                    <span class="text-slate-200 group-hover:text-white font-medium text-base md:text-lg" id="b-opt-text-3">ตัวเลือก ง</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- SCREEN 9: VICTORY CERTIFICATE -->
+        <div id="screen-certificate" class="hidden w-full max-w-2xl bg-gradient-to-br from-amber-50 to-amber-100 border-8 border-double border-amber-600 rounded-3xl p-8 md:p-12 text-slate-900 shadow-2xl relative overflow-hidden">
+            <!-- ลายพื้นหลังอารมณ์แบบเกียรติบัตรพระราชวัง -->
+            <div class="absolute inset-0 opacity-[0.03] pointer-events-none flex items-center justify-center">
+                <i class="fa-solid fa-fort-awesome text-[500px]"></i>
+            </div>
+            
+            <div class="text-center relative z-10 space-y-6">
+                <!-- หัวมงกุฎ Disney -->
+                <div class="flex justify-center">
+                    <div class="w-20 h-20 bg-amber-500 rounded-full flex items-center justify-center shadow-lg border-2 border-amber-600">
+                        <i class="fa-solid fa-crown text-3xl text-amber-50"></i>
+                    </div>
+                </div>
+
+                <div class="space-y-2">
+                    <h1 class="text-xl md:text-2xl font-extrabold tracking-wider text-amber-800 uppercase">เกียรติบัตรผู้ผ่านการเรียนรู้เวทมนตร์</h1>
+                    <p class="text-xs md:text-sm font-semibold text-amber-700 tracking-widest uppercase">วิชาคณิตศาสตร์: เรื่องมุมและเส้นขนาน ป.4</p>
+                </div>
+
+                <div class="py-4">
+                    <p class="text-slate-600 text-sm">เกียรติบัตรฉบับนี้ขอมอบไว้เพื่อแสดงว่า</p>
+                    <!-- ดึงชื่อผู้เล่นมาใส่ที่นี่อัตโนมัติ -->
+                    <h2 id="cert-recipient-name" class="text-3xl font-extrabold text-indigo-900 border-b-2 border-indigo-900/30 inline-block px-8 py-2 my-2 drop-shadow">
+                        ชื่อผู้เล่นทดสอบ
+                    </h2>
+                    <p class="text-slate-600 text-sm mt-2" id="cert-description">
+                        สามารถผ่านการประลองตอบปัญหาคณิตศาสตร์เวทมนตร์ด้วยผลคะแนนอันทรงเกียรติยศ
+                    </p>
+                </div>
+
+                <!-- รายละเอียดสถิติความเก่ง -->
+                <div class="grid grid-cols-3 gap-2 bg-amber-200/50 p-4 rounded-2xl border border-amber-300">
+                    <div class="text-center">
+                        <span class="text-xs text-slate-500 block">โหมดแข่งขัน</span>
+                        <span id="cert-mode-val" class="font-bold text-amber-900">ลุยเดี่ยว</span>
+                    </div>
+                    <div class="text-center border-x border-amber-300">
+                        <span class="text-xs text-slate-500 block">สถิติความถูกต้อง</span>
+                        <span id="cert-score-val" class="font-bold text-amber-900">20 / 20 ข้อ</span>
+                    </div>
+                    <div class="text-center">
+                        <span class="text-xs text-slate-500 block">เวลาทั้งหมดที่ใช้</span>
+                        <span id="cert-time-val" class="font-bold text-amber-900">45 วินาที</span>
+                    </div>
+                </div>
+
+                <!-- เครดิตผู้พัฒนาและผู้กำกับเกียรติบัตรอย่างเข้มงวด -->
+                <div class="pt-6 border-t border-amber-300/60 flex flex-col items-center justify-center space-y-2">
+                    <div class="text-xs text-slate-500">สถาบันคณิตศาสตร์ดิสนีย์เวทมนตร์แห่งประเทศไทย</div>
+                    <div class="text-sm font-bold text-slate-800">ผศ.ดร.กำธร คงอรุณ</div>
+                    <div class="text-[10px] text-slate-400">ผู้ออกแบบระบบเทคโนโลยีการศึกษาและวิจัยหลักสูตรคณิตศาสตร์ ป.4</div>
+                </div>
+
+                <!-- ปุ่มเริ่มเกมใหม่ล้างค่าทั้งหมด -->
+                <div class="pt-4">
+                    <button onclick="handleRestart()" class="px-8 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-2xl shadow-lg hover:shadow-indigo-500/20 transition active:scale-95">
+                        <i class="fa-solid fa-rotate-left mr-2"></i> เริ่มเกมใหม่ (Restart)
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- FOOTER: DEVELOPER CREDIT ALWAYS VISIBLE -->
+    <footer class="w-full text-center py-4 bg-slate-950/60 backdrop-blur border-t border-slate-800 text-xs text-slate-400 relative z-10">
+        <p class="font-semibold text-amber-400/80">ระบบเกมศึกษาคณิตศาสตร์เวทมนตร์ ป.4 — พัฒนาโดย ผศ.ดร.กำธร คงอรุณ</p>
+        <p class="mt-1">ลิขสิทธิ์ความรู้เพื่อเด็กประถมไทย ทบทวนเรื่อง "มุมและเส้นขนาน"</p>
+    </footer>
+
+    <!-- ============================================== -->
+    <!-- DYNAMIC OVERLAYS / POPUPS (MODAL)             -->
+    <!-- ============================================== -->
+
+    <!-- POPUP 1: DISNEY REJECTION MODAL (บังคับพิมพ์ชื่อ) -->
+    <div id="modal-rejection" class="hidden fixed inset-0 bg-black/80 flex items-center justify-center z-50 p-4">
+        <div class="bg-slate-900 border-4 border-rose-600 rounded-3xl p-8 max-w-sm w-full text-center shadow-2xl relative animate-bounce-gentle">
+            <!-- Disney Mickey Ear Style Cross Icon -->
+            <div class="flex justify-center mb-4">
+                <div class="w-20 h-20 bg-rose-500 rounded-full flex items-center justify-center border-4 border-slate-900 shadow-xl relative">
+                    <!-- Disney Cross visual shape representation -->
+                    <i class="fa-solid fa-circle-xmark text-4xl text-white"></i>
+                </div>
+            </div>
+            
+            <h3 class="text-2xl font-bold text-rose-500 mb-2">เข้าถึงดินแดนไม่สำเร็จ!</h3>
+            <p class="text-slate-300 text-sm mb-6 leading-relaxed">
+                ขออภัยอย่างสูง นักเรียนเวทมนตร์ไม่สามารถก้าวผ่านประตูหากปราศจากการลงนามด้วย <strong class="text-white">"ชื่อของคุณ"</strong> โปรดระบุชื่อของคุณในช่องเพื่อระบุตัวตนก่อนเข้าสู่ระบบ!
+            </p>
+            
+            <button onclick="closeModal('modal-rejection')" class="w-full py-3 bg-rose-600 hover:bg-rose-500 text-white font-bold rounded-xl transition active:scale-95 shadow-lg shadow-rose-600/30">
+                เข้าใจแล้ว ย้อนกลับไปกรอกชื่อ
+            </button>
+        </div>
+    </div>
+
+    <!-- POPUP 2: DISNEY FEEDBACK NOTIFICATION (นิ้วเยี่ยมดิสนีย์ / ติชม) -->
+    <div id="popup-feedback" class="hidden fixed inset-0 bg-black/50 flex items-center justify-center z-40 p-4 pointer-events-none">
+        <div id="feedback-card" class="bg-slate-900/95 border-2 border-emerald-500/60 rounded-2xl p-6 text-center shadow-2xl max-w-xs w-full transition-all transform scale-90 opacity-0 pointer-events-auto">
+            <div id="feedback-icon-container" class="flex justify-center mb-3">
+                <!-- SVG Disney Thumbs Up White Glove -->
+                <svg class="w-20 h-20 text-white" viewBox="0 0 100 100" fill="currentColor">
+                    <path d="M50,80 C50,85 45,90 35,90 C25,90 15,80 15,70 C15,60 20,55 30,55 C35,55 38,58 40,60 L40,40 C40,30 50,15 60,15 C65,15 70,20 70,25 C70,30 65,35 60,40 L60,50 L65,50 C70,50 75,54 75,58 C75,62 70,66 65,66 L68,66 C73,66 77,70 77,74 C77,78 73,82 68,82 L65,82 C68,82 72,85 72,89 C72,93 68,96 60,96 L50,96 L50,80 Z" fill="white" stroke="#1e293b" stroke-width="4"/>
+                    <circle cx="28" cy="65" r="3" fill="#1e293b"/>
+                    <path d="M 18,70 Q 25,60 32,70" fill="none" stroke="#1e293b" stroke-width="2"/>
+                </svg>
+            </div>
+            <h4 id="feedback-title" class="text-xl font-bold text-emerald-400">เก่งยอดเยี่ยม!</h4>
+            <p id="feedback-text" class="text-sm text-slate-300 mt-1">คณิตศาสตร์เวทมนตร์ตอบถูกต้องสมบูรณ์แบบ</p>
+        </div>
+    </div>
+
+    <!-- POPUP 3: SELECT BATTLE TARGET MODAL -->
+    <div id="modal-select-target" class="hidden fixed inset-0 bg-black/90 flex items-center justify-center z-50 p-4">
+        <div class="bg-slate-900 border-2 border-pink-500 rounded-3xl p-6 max-w-md w-full shadow-2xl">
+            <h3 class="text-2xl font-bold text-pink-400 text-center mb-2"><i class="fa-solid fa-wand-sparkles mr-2"></i>เลือกเป้าหมายการโจมตี</h3>
+            <p class="text-slate-300 text-sm text-center mb-6">คุณตอบถูกสำเร็จ! ปลดปล่อยพลังเวทดิสนีย์เข้าใส่ทีมคู่แข่งเพื่อหักพลังชีวิต 1 HP</p>
+            
+            <div id="target-buttons-list" class="space-y-3">
+                <!-- รายชื่อทีมที่จะโจมตีจะถูกแสดงแบบไดนามิกผ่าน JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================== -->
+    <!-- JAVASCRIPT SYSTEM & GAME LOGIC CODE            -->
+    <!-- ============================================== -->
+    <script>
+        // ----------------------------------------------------
+        // AUDIO SYSTEM (WEB AUDIO API - SELF-CONTAINED SYNTH)
+        // ----------------------------------------------------
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        let isMuted = false;
+        let bgmInterval = null;
+
+        // สังเคราะห์เอฟเฟกต์เสียงผ่าน Web Audio API
+        function playSound(type) {
+            if (isMuted) return;
+            try {
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                const now = audioCtx.currentTime;
+
+                if (type === 'click') {
+                    // เสียงกดปุ่มสั้นๆ
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(600, now);
+                    gain.gain.setValueAtTime(0.15, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.1);
+                    osc.start(now);
+                    osc.stop(now + 0.1);
+                } 
+                else if (type === 'correct') {
+                    // เสียงดีใจเมื่อตอบถูก (อาเปจโจสองระดับ)
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(523.25, now); // C5
+                    osc.frequency.setValueAtTime(659.25, now + 0.08); // E5
+                    osc.frequency.setValueAtTime(783.99, now + 0.16); // G5
+                    osc.frequency.setValueAtTime(1046.50, now + 0.24); // C6
+                    gain.gain.setValueAtTime(0.2, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.5);
+                    osc.start(now);
+                    osc.stop(now + 0.5);
+                } 
+                else if (type === 'incorrect') {
+                    // เสียงตอบผิด (ความถี่ต่ำ)
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(150, now);
+                    osc.frequency.linearRampToValueAtTime(80, now + 0.3);
+                    gain.gain.setValueAtTime(0.2, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.35);
+                    osc.start(now);
+                    osc.stop(now + 0.35);
+                }
+                else if (type === 'victory') {
+                    // เสียงดนตรีเฉลิมฉลองตอนได้ใบประกาศ
+                    const notes = [261.63, 329.63, 392.00, 523.25, 659.25, 783.99, 1046.50];
+                    notes.forEach((freq, idx) => {
+                        const o = audioCtx.createOscillator();
+                        const g = audioCtx.createGain();
+                        o.connect(g);
+                        g.connect(audioCtx.destination);
+                        o.type = 'sine';
+                        o.frequency.setValueAtTime(freq, now + (idx * 0.1));
+                        g.gain.setValueAtTime(0.1, now + (idx * 0.1));
+                        g.gain.exponentialRampToValueAtTime(0.01, now + (idx * 0.1) + 0.6);
+                        o.start(now + (idx * 0.1));
+                        o.stop(now + (idx * 0.1) + 0.6);
+                    });
+                }
+            } catch (e) {
+                console.warn('Audio synthesis warning: ', e);
+            }
+        }
+
+        // เพลงบรรเลงเบื้องหลังแนวแฟนตาซีดิสนีย์แบบย่อ
+        function startBGM() {
+            if (bgmInterval) clearInterval(bgmInterval);
+            let step = 0;
+            // เมโลดี้ดิสนีย์เวทมนตร์วนซ้ำแบบกระชับ (C-Major pentatonic อารมณ์น่ารัก)
+            const melody = [523.25, 587.33, 659.25, 783.99, 880.00, 783.99, 659.25, 587.33];
+            bgmInterval = setInterval(() => {
+                if (!isMuted) {
+                    try {
+                        const osc = audioCtx.createOscillator();
+                        const gain = audioCtx.createGain();
+                        osc.connect(gain);
+                        gain.connect(audioCtx.destination);
+                        osc.type = 'sine';
+                        osc.frequency.setValueAtTime(melody[step % melody.length], audioCtx.currentTime);
+                        gain.gain.setValueAtTime(0.02, audioCtx.currentTime); // เสียงเบามากๆ ไม่กวนใจขณะเรียน
+                        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 1.2);
+                        osc.start();
+                        osc.stop(audioCtx.currentTime + 1.2);
+                        step++;
+                    } catch (e) {}
+                }
+            }, 1500);
+        }
+
+        function toggleMute() {
+            isMuted = !isMuted;
+            const icon = document.getElementById('sound-icon');
+            if (isMuted) {
+                icon.className = 'fa-solid fa-volume-xmark';
+                icon.parentElement.classList.remove('text-amber-400');
+                icon.parentElement.classList.add('text-slate-500');
+            } else {
+                icon.className = 'fa-solid fa-volume-high';
+                icon.parentElement.classList.remove('text-slate-500');
+                icon.parentElement.classList.add('text-amber-400');
+                playSound('click');
+            }
+        }
+
+        // ----------------------------------------------------
+        // SYSTEM VARIABLES & CORE MATH ENGINE
+        // ----------------------------------------------------
+        let playerName = "";
+        let currentScreen = "screen-login";
+        let gameState = {
+            mode: 'single', // single or battle
+            difficulty: 'easy', // easy, medium, hard
+            gameType: 'count20', // count20 or timer
+            timeLimit: 120, // สำหรับโหมดผู้เล่นเดี่ยวแบบนับถอยหลัง (60, 120, 180, 300)
+            singleQuestionsMax: 20,
+            currentQuestionIdx: 0,
+            score: 0,
+            elapsedTime: 0,
+            timerId: null,
+            correctAnswersStreak: 0,
+            
+            // ข้อมูลสำหรับ Battle Mode
+            battleTimerLimit: 45, // วินาทีต่อเทิร์น
+            battleTimerLeft: 45,
+            battleTimerId: null,
+            teamCount: 3,
+            teams: [], // { name: '', hp: 10, isAlive: true }
+            activeTeamIdx: 0,
+            lastAnsweredCorrectly: false,
+            currentQuestion: null
+        };
+
+        // สุ่มอนุภาคระยิบระยับ (Disney Pixie Dust)
+        function createSparkles() {
+            const container = document.getElementById('sparkle-container');
+            for (let i = 0; i < 35; i++) {
+                const sparkle = document.createElement('div');
+                sparkle.className = 'sparkle';
+                sparkle.style.width = Math.random() * 6 + 2 + 'px';
+                sparkle.style.height = sparkle.style.width;
+                sparkle.style.left = Math.random() * 100 + 'vw';
+                sparkle.style.top = Math.random() * 100 + 'vh';
+                sparkle.style.animationDelay = Math.random() * 5 + 's';
+                sparkle.style.animationDuration = Math.random() * 3 + 2 + 's';
+                container.appendChild(sparkle);
+            }
+        }
+
+        window.onload = function() {
+            createSparkles();
+            // เริ่มต้นเพลงเมื่อผู้เล่นกดจุดแรกของหน้าจอ
+            document.body.addEventListener('click', () => {
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+                if (!bgmInterval) startBGM();
+            }, { once: true });
+        }
+
+        // ย้ายหน้าจอการเข้าชม
+        function switchScreen(screenId) {
+            playSound('click');
+            document.getElementById(currentScreen).classList.add('hidden');
+            document.getElementById(screenId).classList.remove('hidden');
+            currentScreen = screenId;
+        }
+
+        function showModal(modalId) {
+            document.getElementById(modalId).classList.remove('hidden');
+        }
+
+        function closeModal(modalId) {
+            playSound('click');
+            document.getElementById(modalId).classList.add('hidden');
+        }
+
+        // บังคับพิมพ์ชื่อ/ผู้เล่นก่อนเริ่มเกมอย่างเข้มงวด
+        function handleLogin() {
+            const nameInput = document.getElementById('player-name-input').value.trim();
+            if (!nameInput) {
+                // หากผู้เล่นไม่พิมพ์ชื่อแล้วกดปุ่มเริ่มเกม ระบบต้องปฏิเสธ แสดงโหมดปฏิเสธห้ามผ่านเด็ดขาด
+                playSound('incorrect');
+                showModal('modal-rejection');
+                return;
+            }
+            playerName = nameInput;
+            document.getElementById('lobby-player-name').innerText = playerName;
+            playSound('click');
+            switchScreen('screen-lobby');
+        }
+
+        // ----------------------------------------------------
+        // MATHEMATICS PROBLEM GENERATOR (ป.4: มุมและเส้นขนาน)
+        // ----------------------------------------------------
+        
+        // ช่วยสร้างโจทย์มุมและเส้นขนานแบบสมดุล
+        function generateMathQuestion(difficulty) {
+            // หัวข้อมุมและเส้นขนาน ป.4
+            // สุ่ม 4 ชนิดย่อย: 
+            // 0: ชนิดของมุมจากขนาดองศา
+            // 1: ค้นหารังสี/แขนของมุม
+            // 2: การคำนวณบวก/ลบ/คูณ/หารค่ามุม (ภายใต้เกณฑ์ที่ส่งมา)
+            // 3: ความรู้พื้นฐานเกี่ยวกับคู่เส้นขนาน
+            const topicType = Math.floor(Math.random() * 4);
+            let questionText = "";
+            let options = [];
+            let correctIdx = 0;
+            let graphicData = null; // ข้อมูลเพื่อส่งไปวาด SVG
+
+            if (topicType === 0) {
+                // ชนิดของมุมจากขนาดองศา
+                const angles = [
+                    { deg: Math.floor(Math.random() * 85) + 5, type: "มุมแหลม" },
+                    { deg: 90, type: "มุมฉาก" },
+                    { deg: Math.floor(Math.random() * 85) + 95, type: "มุมป้าน" },
+                    { deg: 180, type: "มุมตรง" },
+                    { deg: Math.floor(Math.random() * 170) + 185, type: "มุมกลับ" }
+                ];
+                // สุ่มเลือก 1 ค่า
+                const selected = angles[Math.floor(Math.random() * angles.length)];
+                questionText = `มุมที่มีขนาดเท่ากับ ${selected.deg} องศา จัดว่าเป็นมุมชนิดใดในบทเรียนคณิตศาสตร์?`;
+                
+                options = ["มุมแหลม", "มุมฉาก", "มุมป้าน", "มุมตรง", "มุมกลับ"];
+                // คัดสรรเอา 4 ตัวเลือกมาแสดง
+                const correctType = selected.type;
+                options = options.filter(o => o !== correctType);
+                // สุ่มหยิบ 3 ตัว + ตัวถูก
+                options = options.sort(() => 0.5 - Math.random()).slice(0, 3);
+                options.push(correctType);
+                options = options.sort(() => 0.5 - Math.random());
+                correctIdx = options.indexOf(correctType);
+
+                graphicData = { drawType: 'angle', degree: selected.deg > 180 ? selected.deg - 180 : selected.deg }; // สำหรับแสดงกราฟิก
+            } 
+            else if (topicType === 1) {
+                // ค้นหารังสี/ส่วนประกอบของมุม
+                const char1 = ["A", "P", "X", "K", "M"][Math.floor(Math.random() * 5)];
+                const charVertex = ["B", "Q", "Y", "L", "N"][Math.floor(Math.random() * 5)];
+                const char2 = ["C", "R", "Z", "O", "O"][Math.floor(Math.random() * 5)];
+
+                questionText = `จากมุมที่มีชื่อว่า มุม ${char1}${charVertex}${char2} รังสีคู่ใดต่อไปนี้ที่เป็น "แขนของมุม" ทั้งสองข้าง?`;
+                const correctAns = `รังสี ${charVertex}${char1} และ รังสี ${charVertex}${char2}`;
+                
+                const optA = `รังสี ${char1}${charVertex} และ รังสี ${char2}${charVertex}`;
+                const optB = `รังสี ${char1}${char2} และ รังสี ${charVertex}${char2}`;
+                const optC = `รังสี ${charVertex}${char1} และ รังสี ${char1}${char2}`;
+                
+                options = [correctAns, optA, optB, optC].sort(() => 0.5 - Math.random());
+                correctIdx = options.indexOf(correctAns);
+
+                graphicData = { drawType: 'labeledAngle', p1: char1, vertex: charVertex, p2: char2 };
+            }
+            else if (topicType === 2) {
+                // การคำนวณบวก/ลบ/คูณ/หารค่ามุม ภายใต้เกณฑ์ที่แจ้งอย่างเคร่งครัด
+                // ผลลัพธ์ไม่เกินหลักแสน, ดำเนินการไม่เกิน 4 จำนวน, ตัวคูณไม่เกิน 2 หลัก, ตัวหารไม่เกิน 20, ผลลัพธ์เป็นบวกและจำนวนเต็ม
+                if (difficulty === 'easy') {
+                    // คำนวณง่ายๆ 1 ขั้นตอน (บวก หรือ ลบ)
+                    const val1 = Math.floor(Math.random() * 50) + 10;
+                    const val2 = Math.floor(Math.random() * 30) + 5;
+                    const op = Math.random() > 0.5 ? '+' : '-';
+                    let ans = 0;
+                    if (op === '+') {
+                        ans = val1 + val2;
+                        questionText = `มุมขนาด ${val1} องศา รวมกับ มุมขนาด ${val2} องศา จะได้มุมขนาดรวมกี่องศา?`;
+                    } else {
+                        ans = Math.max(val1, val2) - Math.min(val1, val2);
+                        questionText = `มุมขนาด ${Math.max(val1, val2)} องศา ถูกแบ่งออกไป ${Math.min(val1, val2)} องศา จะเหลือขนาดมุมกี่องศา?`;
+                    }
+                    const correctAns = `${ans} องศา`;
+                    options = [
+                        correctAns,
+                        `${ans + 5} องศา`,
+                        `${ans - 3 > 0 ? ans - 3 : ans + 8} องศา`,
+                        `${ans + 12} องศา`
+                    ].sort(() => 0.5 - Math.random());
+                    correctIdx = options.indexOf(correctAns);
+                } 
+                else if (difficulty === 'medium') {
+                    // คำนวณ 2 ขั้นตอน (เช่น คูณแล้วบวก หรือ หารแล้วบวก)
+                    // ตัวคูณไม่เกิน 2 หลัก ตัวหารไม่เกิน 20
+                    const isMult = Math.random() > 0.5;
+                    if (isMult) {
+                        const baseAngle = Math.floor(Math.random() * 15) + 5;
+                        const multiplier = Math.floor(Math.random() * 12) + 2; // ตัวคูณ 2 หลักไม่เกิน 12
+                        const addedAngle = Math.floor(Math.random() * 40) + 10;
+                        const ans = (baseAngle * multiplier) + addedAngle;
+
+                        questionText = `มุมแหลมขนาด ${baseAngle} องศา จำนวน ${multiplier} มุม นำมาต่อกันแล้วรวมเข้ากับมุมขนาดอีก ${addedAngle} องศา จะได้มุมรวมขนาดกี่องศา?`;
+                        const correctAns = `${ans} องศา`;
+                        options = [
+                            correctAns,
+                            `${ans + 10} องศา`,
+                            `${ans - 10 > 0 ? ans - 10 : ans + 20} องศา`,
+                            `${ans * 2} องศา`
+                        ].sort(() => 0.5 - Math.random());
+                        correctIdx = options.indexOf(correctAns);
+                    } else {
+                        // หารด้วยตัวหารไม่เกิน 20 และหารลงตัว
+                        const divisor = Math.floor(Math.random() * 10) + 2; // ตัวหารไม่เกิน 20
+                        const baseAngle = divisor * (Math.floor(Math.random() * 15) + 5); // ป้องกันทศนิยม
+                        const subtractedAngle = Math.floor(Math.random() * 5) + 1;
+                        const ans = (baseAngle / divisor) - subtractedAngle;
+
+                        questionText = `แบ่งมุมขนาด ${baseAngle} องศา ออกเป็น ${divisor} ส่วนเท่ากัน แล้วนำไปลบออกด้วยมุม ${subtractedAngle} องศา ผลลัพธ์ขนาดสุดท้ายคือเท่าไร?`;
+                        const correctAns = `${ans} องศา`;
+                        options = [
+                            correctAns,
+                            `${ans + 2} องศา`,
+                            `${ans - 2 > 0 ? ans - 2 : ans + 5} องศา`,
+                            `${ans + 4} องศา`
+                        ].sort(() => 0.5 - Math.random());
+                        correctIdx = options.indexOf(correctAns);
+                    }
+                } 
+                else {
+                    // ยาก: ดำเนินการ 3-4 จำนวน (ตามเงื่อนไข ตัวหารไม่เกิน 20 ตัวคูณไม่เกิน 2 หลัก ผลลัพธ์เต็มบวก)
+                    const val1 = Math.floor(Math.random() * 15) + 5;
+                    const mult = Math.floor(Math.random() * 15) + 2; // ตัวคูณไม่เกิน 2 หลัก
+                    const div = Math.floor(Math.random() * 5) + 2; // ตัวหารไม่เกิน 20
+                    const val2 = div * (Math.floor(Math.random() * 20) + 5); // เลขที่จะถูกหาร
+                    const added = Math.floor(Math.random() * 200) + 50;
+
+                    const ans = (val1 * mult) + (val2 / div) - added;
+                    
+                    if (ans > 10) {
+                        questionText = `วิเคราะห์เวทมนตร์ขั้นสูง: นำมุมขนาด (${val1} องศา x ${mult}) รวมกับมุมขนาด (${val2} องศา ÷ ${div}) แล้วนำไปหักลบออกด้วย ${added} องศา จะได้มุมสุดท้ายขนาดกี่องศา?`;
+                        const correctAns = `${ans} องศา`;
+                        options = [
+                            correctAns,
+                            `${ans + 15} องศา`,
+                            `${ans - 15 > 0 ? ans - 15 : ans + 40} องศา`,
+                            `${ans + 5} องศา`
+                        ].sort(() => 0.5 - Math.random());
+                        correctIdx = options.indexOf(correctAns);
+                    } else {
+                        // ป้องกันกรณีติดลบ ให้ใช้วิธีการบวกต่อเนื่อง
+                        const ansAlt = (val1 * mult) + (val2 / div) + added;
+                        questionText = `วิเคราะห์เวทมนตร์ขั้นสูง: นำมุมขนาด (${val1} องศา x ${mult}) รวมกับมุมขนาด (${val2} องศา ÷ ${div}) และบวกเพิ่มอีก ${added} องศา จะได้มุมสุดท้ายขนาดกี่องศา?`;
+                        const correctAns = `${ansAlt} องศา`;
+                        options = [
+                            correctAns,
+                            `${ansAlt + 50} องศา`,
+                            `${ansAlt - 30} องศา`,
+                            `${ansAlt + 10} องศา`
+                        ].sort(() => 0.5 - Math.random());
+                        correctIdx = options.indexOf(correctAns);
+                    }
+                }
+            } 
+            else {
+                // ความรู้เรื่องเส้นขนาน ป.4
+                const parallelQuestions = [
+                    {
+                        q: "เส้นตรงสองเส้นที่อยู่ห่างเท่ากันเสมอและไม่มีวันตัดกันเลย เรียกว่าเส้นอะไร?",
+                        a: "เส้นขนาน",
+                        opts: ["เส้นขนาน", "เส้นตัดขวาง", "เส้นฉาก", "เส้นโค้งร่วมศูนย์"]
+                    },
+                    {
+                        q: "ไม้บรรทัดฝั่งตรงข้ามสองด้าน มีลักษณะความสัมพันธ์ตามหลักเรขาคณิตอย่างไร?",
+                        a: "ขนานกัน",
+                        opts: ["ขนานกัน", "ตัดกันเป็นมุมแหลม", "ตั้งฉากกันพอดี", "ห่างไม่เท่ากัน"]
+                    },
+                    {
+                        q: "ระยะห่างระหว่างเส้นขนานคู่หนึ่งๆ จะต้องมีลักษณะอย่างไรอยู่เสมอ?",
+                        a: "มีระยะห่างเท่ากันเสมอทุกจุด",
+                        opts: ["มีระยะห่างเท่ากันเสมอทุกจุด", "ค่อยๆ แคบลงเรื่อยๆ", "กว้างขึ้นเรื่อยๆ", "มีขนาดเป็นครึ่งหนึ่งของมุมฉาก"]
+                    }
+                ];
+                const pq = parallelQuestions[Math.floor(Math.random() * parallelQuestions.length)];
+                questionText = pq.q;
+                options = pq.opts.sort(() => 0.5 - Math.random());
+                correctIdx = options.indexOf(pq.a);
+                graphicData = { drawType: 'parallel' };
+            }
+
+            return {
+                questionText: questionText,
+                options: options,
+                correctIdx: correctIdx,
+                graphicData: graphicData
+            };
+        }
+
+        // วาด SVG กราฟิกประกอบโจทย์เพื่อความสวยงามสมจริง
+        function renderQuestionGraphic(elementId, data) {
+            const container = document.getElementById(elementId);
+            container.innerHTML = "";
+            if (!data) return;
+
+            let svgContent = "";
+            if (data.drawType === 'angle') {
+                const r = 50;
+                const rad = (data.degree * Math.PI) / 180;
+                const targetX = 100 + r * Math.cos(-rad);
+                const targetY = 70 + r * Math.sin(-rad);
+                
+                svgContent = `
+                    <svg class="w-48 h-32 text-cyan-400" viewBox="0 0 200 120" fill="none" stroke="currentColor" stroke-width="4">
+                        <defs>
+                            <marker id="arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                <path d="M 0 0 L 10 5 L 0 10 z" fill="currentColor"/>
+                            </marker>
+                        </defs>
+                        <!-- เส้นฐานแนวนอน -->
+                        <line x1="100" y1="70" x2="170" y2="70" marker-end="url(#arrow)" />
+                        <!-- เส้นองศาที่สุ่ม -->
+                        <line x1="100" y1="70" x2="${targetX}" y2="${targetY}" marker-end="url(#arrow)" />
+                        <!-- จุดมุม -->
+                        <circle cx="100" cy="70" r="4" fill="#fbbf24" />
+                        <text x="95" y="100" fill="#94a3b8" font-size="12">จุดยอดมุม</text>
+                        <!-- แสดงตัวเลขกำกับสไตล์ Disney -->
+                        <text x="135" y="55" fill="#f59e0b" font-weight="bold" font-size="14">${data.degree}°</text>
+                    </svg>
+                `;
+            } 
+            else if (data.drawType === 'labeledAngle') {
+                svgContent = `
+                    <svg class="w-48 h-32 text-purple-400" viewBox="0 0 200 120" fill="none" stroke="currentColor" stroke-width="4">
+                        <defs>
+                            <marker id="arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                <path d="M 0 0 L 10 5 L 0 10 z" fill="currentColor"/>
+                            </marker>
+                        </defs>
+                        <line x1="100" y1="80" x2="170" y2="80" marker-end="url(#arrow)" />
+                        <line x1="100" y1="80" x2="150" y2="20" marker-end="url(#arrow)" />
+                        <circle cx="100" cy="80" r="4" fill="#fbbf24" />
+                        
+                        <!-- อักษรกำกับจุดยอดมุมและแขน -->
+                        <text x="95" y="100" fill="#fbbf24" font-weight="bold" font-size="14">${data.vertex}</text>
+                        <text x="160" y="95" fill="#f3e8ff" font-weight="bold" font-size="14">${data.p2}</text>
+                        <text x="145" y="15" fill="#f3e8ff" font-weight="bold" font-size="14">${data.p1}</text>
+                    </svg>
+                `;
+            }
+            else if (data.drawType === 'parallel') {
+                svgContent = `
+                    <svg class="w-48 h-20 text-emerald-400" viewBox="0 0 200 80" fill="none" stroke="currentColor" stroke-width="4">
+                        <line x1="20" y1="20" x2="180" y2="20" />
+                        <line x1="20" y1="50" x2="180" y2="50" />
+                        <!-- สัญลักษณ์ลูกศรขนาน -->
+                        <path d="M 90 15 L 95 20 L 90 25" fill="none" stroke="#fbbf24" stroke-width="2"/>
+                        <path d="M 90 45 L 95 50 L 90 55" fill="none" stroke="#fbbf24" stroke-width="2"/>
+                        <text x="10" y="40" fill="#a7f3d0" font-size="12">ก</text>
+                        <text x="185" y="40" fill="#a7f3d0" font-size="12">ข</text>
+                    </svg>
+                `;
+            }
+
+            container.innerHTML = svgContent;
+        }
+
+        // ----------------------------------------------------
+        // PLAY SINGLE PLAYER GAMEPLAY INTERACTIVE
+        // ----------------------------------------------------
+        
+        function openSingleSetup() {
+            switchScreen('screen-setup-single');
+            setDifficulty('easy');
+            setGameType('count20');
+        }
+
+        function setDifficulty(diff) {
+            gameState.difficulty = diff;
+            const buttons = ['easy', 'medium', 'hard'];
+            buttons.forEach(b => {
+                const btn = document.getElementById(`diff-${b}`);
+                if (b === diff) {
+                    btn.className = "py-3 px-2 rounded-xl border-2 border-amber-400 bg-amber-500/20 font-bold text-sm text-amber-300 transition shadow-[0_0_10px_rgba(245,158,11,0.2)]";
+                } else {
+                    btn.className = "py-3 px-2 rounded-xl border-2 border-slate-700 bg-slate-800 font-medium text-sm transition text-slate-400 hover:border-slate-600";
+                }
+            });
+            playSound('click');
+        }
+
+        function setGameType(type) {
+            gameState.gameType = type;
+            const btnCount = document.getElementById('type-count20');
+            const btnTimer = document.getElementById('type-timer');
+            const timerContainer = document.getElementById('timer-options-container');
+
+            if (type === 'count20') {
+                btnCount.className = "py-4 px-3 rounded-2xl border-2 border-amber-400 bg-amber-500/20 text-sm font-bold text-amber-300 transition flex flex-col items-center justify-center space-y-1";
+                btnTimer.className = "py-4 px-3 rounded-2xl border-2 border-slate-700 bg-slate-800 text-sm font-semibold text-slate-400 transition flex flex-col items-center justify-center space-y-1 hover:border-slate-600";
+                timerContainer.classList.add('hidden');
+            } else {
+                btnTimer.className = "py-4 px-3 rounded-2xl border-2 border-amber-400 bg-amber-500/20 text-sm font-bold text-amber-300 transition flex flex-col items-center justify-center space-y-1";
+                btnCount.className = "py-4 px-3 rounded-2xl border-2 border-slate-700 bg-slate-800 text-sm font-semibold text-slate-400 transition flex flex-col items-center justify-center space-y-1 hover:border-slate-600";
+                timerContainer.classList.remove('hidden');
+                setTimeLimit(60); // ค่าตั้งต้นสไตล์นับถอยหลัง
+            }
+            playSound('click');
+        }
+
+        function setTimeLimit(seconds) {
+            gameState.timeLimit = seconds;
+            const times = [60, 120, 180, 300];
+            times.forEach(t => {
+                const btn = document.getElementById(`time-${t}`);
+                if (t === seconds) {
+                    btn.className = "py-2.5 rounded-xl border-2 border-amber-400 bg-amber-500/20 text-sm font-bold text-amber-300 transition";
+                } else {
+                    btn.className = "py-2.5 rounded-xl border-2 border-slate-700 bg-slate-800 text-sm font-semibold text-slate-400 transition hover:border-slate-600";
+                }
+            });
+            playSound('click');
+        }
+
+        function startSingleGame() {
+            gameState.mode = 'single';
+            gameState.currentQuestionIdx = 0;
+            gameState.score = 0;
+            gameState.elapsedTime = gameState.gameType === 'timer' ? gameState.timeLimit : 0;
+            
+            // อัปเดตคำกำกับโหมดความยาก
+            const diffThai = gameState.difficulty === 'easy' ? 'ง่าย' : gameState.difficulty === 'medium' ? 'ปานกลาง' : 'ยาก';
+            const typeThai = gameState.gameType === 'count20' ? 'ลุย 20 ข้อ' : `จับเวลา ${gameState.timeLimit} วิ`;
+            document.getElementById('single-mode-label').innerText = `เล่นคนเดียว (${diffThai} - ${typeThai})`;
+
+            // เริ่มการทำเวลา
+            if (gameState.timerId) clearInterval(gameState.timerId);
+            
+            if (gameState.gameType === 'count20') {
+                document.getElementById('single-timer-val').innerText = "00:00";
+                gameState.timerId = setInterval(() => {
+                    gameState.elapsedTime++;
+                    const minutes = Math.floor(gameState.elapsedTime / 60).toString().padStart(2, '0');
+                    const seconds = (gameState.elapsedTime % 60).toString().padStart(2, '0');
+                    document.getElementById('single-timer-val').innerText = `${minutes}:${seconds}`;
+                }, 1000);
+            } else {
+                document.getElementById('single-timer-val').innerText = `${gameState.elapsedTime} วิ`;
+                gameState.timerId = setInterval(() => {
+                    gameState.elapsedTime--;
+                    document.getElementById('single-timer-val').innerText = `${gameState.elapsedTime} วิ`;
+                    if (gameState.elapsedTime <= 0) {
+                        clearInterval(gameState.timerId);
+                        finishSingleGame();
+                    }
+                }, 1000);
+            }
+
+            switchScreen('screen-game-single');
+            nextSingleQuestion();
+        }
+
+        function nextSingleQuestion() {
+            gameState.currentQuestionIdx++;
+            
+            // ตรวจเช็กครบโควต้า 20 ข้อในโหมดแบบ 20 ข้อ
+            if (gameState.gameType === 'count20' && gameState.currentQuestionIdx > gameState.singleQuestionsMax) {
+                clearInterval(gameState.timerId);
+                finishSingleGame();
+                return;
+            }
+
+            document.getElementById('single-question-num').innerText = gameState.currentQuestionIdx;
+            
+            // อัปเดต Disney Journey Progress Bar
+            const progress = (gameState.gameType === 'count20') 
+                ? ((gameState.currentQuestionIdx - 1) / gameState.singleQuestionsMax) * 100 
+                : Math.min(((gameState.score) / 30) * 100, 100); // สำหรับจับเวลาให้ความยาวอิงจากจำนวนที่ทำได้สูงสุดคร่าวๆ
+            document.getElementById('single-journey-bar').style.width = `${progress}%`;
+
+            // สุ่มโจทย์ใหม่
+            const q = generateMathQuestion(gameState.difficulty);
+            gameState.currentQuestion = q;
+
+            document.getElementById('single-question-text').innerText = q.questionText;
+            renderQuestionGraphic('single-question-graphic', q.graphicData);
+
+            // วาดตัวเลือกปุ่ม
+            for (let i = 0; i < 4; i++) {
+                document.getElementById(`opt-text-${i}`).innerText = q.options[i];
+                // รีเซ็ตแต่งสีปุ่มปกติ
+                const btn = document.getElementById(`opt-${i}`);
+                btn.className = "group bg-slate-900 hover:bg-slate-850 border-2 border-slate-800 hover:border-amber-400/60 p-5 rounded-2xl text-left transition duration-300 relative overflow-hidden flex items-center space-x-4";
+            }
+        }
+
+        function submitAnswer(idx) {
+            const correct = (idx === gameState.currentQuestion.correctIdx);
+            
+            // บล็อกการตอบคำถามซ้อนชั่วคราว
+            for (let i = 0; i < 4; i++) {
+                document.getElementById(`opt-${i}`).disabled = true;
+            }
+
+            if (correct) {
+                playSound('correct');
+                gameState.score++;
+                document.getElementById('single-score-val').innerText = gameState.score;
+                
+                // ตกแต่งปุ่มที่ตอบถูกให้เรืองแสงสีเขียว
+                document.getElementById(`opt-${idx}`).className = "group bg-emerald-950/80 border-2 border-emerald-400 p-5 rounded-2xl text-left transition duration-300 relative overflow-hidden flex items-center space-x-4 shadow-[0_0_15px_rgba(16,185,129,0.4)]";
+                
+                showFeedbackPopup(true, "ตอบถูกต้องเวทมนตร์! 💖", "คะแนนของคุณเพิ่มขึ้นเพื่อเดินทางสู่ปราสาทดิสนีย์");
+            } else {
+                playSound('incorrect');
+                
+                // ปุ่มที่ตอบผิดเป็นสีแดง ปุ่มที่ถูกต้องเป็นสีเขียวเฉลย
+                document.getElementById(`opt-${idx}`).className = "group bg-rose-950/80 border-2 border-rose-500 p-5 rounded-2xl text-left transition duration-300 relative overflow-hidden flex items-center space-x-4 shadow-[0_0_15px_rgba(239,68,68,0.4)]";
+                document.getElementById(`opt-${gameState.currentQuestion.correctIdx}`).className = "group bg-emerald-950/80 border-2 border-emerald-400 p-5 rounded-2xl text-left transition duration-300 relative overflow-hidden flex items-center space-x-4";
+                
+                showFeedbackPopup(false, "คำตอบยังไม่ถูกนะ... 💫", `เฉลยคำตอบที่ถูกคือ: ${gameState.currentQuestion.options[gameState.currentQuestion.correctIdx]}`);
+            }
+
+            setTimeout(() => {
+                // ปลดล็อกปุ่ม
+                for (let i = 0; i < 4; i++) {
+                    document.getElementById(`opt-${i}`).disabled = false;
+                }
+                nextSingleQuestion();
+            }, 1800);
+        }
+
+        function showFeedbackPopup(isSuccess, title, text) {
+            const popup = document.getElementById('popup-feedback');
+            const card = document.getElementById('feedback-card');
+            const iconContainer = document.getElementById('feedback-icon-container');
+            const pTitle = document.getElementById('feedback-title');
+            const pText = document.getElementById('feedback-text');
+
+            pTitle.innerText = title;
+            pText.innerText = text;
+
+            if (isSuccess) {
+                card.className = "bg-slate-900/95 border-2 border-emerald-500/80 rounded-2xl p-6 text-center shadow-2xl max-w-xs w-full transition-all transform scale-100 opacity-100 pointer-events-auto";
+                pTitle.className = "text-xl font-bold text-emerald-400";
+                iconContainer.innerHTML = `
+                    <svg class="w-16 h-16 text-emerald-400 animate-bounce" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M2 10h3v10H2zm19-1h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 2 7.59 8.59C7.22 8.95 7 9.45 7 10v8c0 1.1.9 2 2 2h9c.75 0 1.41-.41 1.75-1.03l3.58-8.35c.09-.23.15-.48.15-.73v-2c0-1.1-.9-2-2-2z"/>
+                    </svg>
+                `;
+            } else {
+                card.className = "bg-slate-900/95 border-2 border-rose-500/80 rounded-2xl p-6 text-center shadow-2xl max-w-xs w-full transition-all transform scale-100 opacity-100 pointer-events-auto";
+                pTitle.className = "text-xl font-bold text-rose-400";
+                iconContainer.innerHTML = `
+                    <svg class="w-16 h-16 text-rose-500 animate-pulse" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M19 15h-3v10h3zm-19-1h6.31l-.95-4.57-.03-.32c0-.41.17-.79.44-1.06L9.83 2l6.58 6.59c.37.36.59.86.59 1.41v8c0 1.1-.9 2-2 2H6c-.75 0-1.41-.41-1.75-1.03L.67 10.62C.58 10.39.52 10.14.52 9.89v-2c0-1.1.9-2 2-2z" transform="rotate(180 12 12)"/>
+                    </svg>
+                `;
+            }
+
+            popup.classList.remove('hidden');
+
+            setTimeout(() => {
+                card.className = "bg-slate-900/95 border-2 border-emerald-500/60 rounded-2xl p-6 text-center shadow-2xl max-w-xs w-full transition-all transform scale-90 opacity-0 pointer-events-auto";
+                popup.classList.add('hidden');
+            }, 1500);
+        }
+
+        // จบเกมผู้เล่นเดี่ยว สรุปผลรับใบประกาศเกียรติคุณ
+        function finishSingleGame() {
+            playSound('victory');
+            switchScreen('screen-certificate');
+
+            document.getElementById('cert-recipient-name').innerText = playerName;
+            document.getElementById('cert-mode-val').innerText = `ผู้เล่นเดี่ยว (${gameState.difficulty})`;
+            
+            if (gameState.gameType === 'count20') {
+                document.getElementById('cert-description').innerText = "ประสบความสำเร็จในการตอบคำถามคณิตศาสตร์เวทมนตร์ ป.4 (มุมและเส้นขนาน) ครบถ้วน 20 ข้ออย่างสมบูรณ์";
+                document.getElementById('cert-score-val').innerText = `${gameState.score} / 20 ข้อ`;
+                const minutes = Math.floor(gameState.elapsedTime / 60);
+                const seconds = gameState.elapsedTime % 60;
+                document.getElementById('cert-time-val').innerText = `${minutes} นาที ${seconds} วินาที`;
+            } else {
+                document.getElementById('cert-description').innerText = `กล้าหาญท้าทายตนเองตอบโจทย์ตามเวลาจำกัด สามารถตอบคำถามได้ถูกต้องรวดเร็วสูงสุด`;
+                document.getElementById('cert-score-val').innerText = `${gameState.score} ข้อถูกต้อง`;
+                document.getElementById('cert-time-val').innerText = `${gameState.timeLimit} วินาที`;
+            }
+        }
+
+        // ----------------------------------------------------
+        // BATTLE MODE GAMEPLAY INTERACTIVE (TURN-BASED)
+        // ----------------------------------------------------
+        
+        function openBattleSetup() {
+            switchScreen('screen-setup-battle');
+            setTeamCount(2);
+            setBattleTimer(45); // ค่ามาตรฐานต่อข้อคือ 45 วินาที
+        }
+
+        function setTeamCount(cnt) {
+            gameState.teamCount = cnt;
+            const buttons = [2, 3, 4];
+            buttons.forEach(c => {
+                const btn = document.getElementById(`team-cnt-${c}`);
+                if (c === cnt) {
+                    btn.className = "py-3 rounded-xl border-2 border-pink-400 bg-pink-500/20 font-bold text-pink-300 transition shadow-[0_0_10px_rgba(219,39,119,0.2)]";
+                } else {
+                    btn.className = "py-3 rounded-xl border-2 border-slate-700 bg-slate-800 font-bold text-slate-400 transition hover:border-slate-600";
+                }
+            });
+
+            // เจนช่องสำหรับกรอกชื่อทีม
+            const container = document.getElementById('team-names-inputs');
+            container.innerHTML = "";
+            for (let i = 1; i <= cnt; i++) {
+                container.innerHTML += `
+                    <div class="flex items-center space-x-2">
+                        <span class="w-20 text-xs font-semibold text-pink-300">ทีมที่ ${i}:</span>
+                        <input type="text" id="battle-team-name-${i}" value="มิกกี้ทีม ${i}" 
+                            class="flex-grow px-4 py-2 bg-slate-800 border border-slate-700 rounded-xl text-white text-sm focus:outline-none focus:border-pink-500">
+                    </div>
+                `;
+            }
+            playSound('click');
+        }
+
+        function setBattleTimer(sec) {
+            gameState.battleTimerLimit = sec;
+            const timers = [15, 30, 45, 60];
+            timers.forEach(t => {
+                const btn = document.getElementById(`btimer-${t}`);
+                if (t === sec) {
+                    btn.className = "py-2 rounded-xl border-2 border-pink-400 bg-pink-500/20 text-sm font-bold text-pink-300 transition";
+                } else {
+                    btn.className = "py-2 rounded-xl border-2 border-slate-700 bg-slate-800 text-sm font-bold text-slate-400 transition hover:border-slate-600";
+                }
+            });
+            playSound('click');
+        }
+
+        function startBattleGame() {
+            gameState.mode = 'battle';
+            gameState.teams = [];
+            
+            // ดึงชื่อทีมเวทมนตร์จากช่องกรอก
+            for (let i = 1; i <= gameState.teamCount; i++) {
+                const name = document.getElementById(`battle-team-name-${i}`).value.trim() || `ทีมเวทมนตร์ที่ ${i}`;
+                gameState.teams.push({
+                    name: name,
+                    hp: 10,
+                    isAlive: true
+                });
+            }
+
+            gameState.activeTeamIdx = 0;
+            switchScreen('screen-game-battle');
+            updateBattleTeamCards();
+            nextBattleTurn();
+        }
+
+        // อัปเดตตารางแสดงคะแนน HP ทีมทั้งหมดให้สวยงาม
+        function updateBattleTeamCards() {
+            const container = document.getElementById('battle-teams-status-container');
+            container.innerHTML = "";
+            
+            gameState.teams.forEach((team, idx) => {
+                const isActive = (idx === gameState.activeTeamIdx && team.isAlive);
+                const activeClass = isActive ? "border-pink-500 bg-pink-950/20 ring-2 ring-pink-500/40" : "border-slate-800 bg-slate-900";
+                const hpPercent = (team.hp / 10) * 100;
+                
+                // ถ้านอกทีมตายแล้ว (HP = 0) ให้จางลง
+                const deadOpacity = team.isAlive ? "opacity-100" : "opacity-40 line-through";
+
+                let hearts = "";
+                if (team.isAlive) {
+                    hearts = `<span class="text-xs font-semibold text-rose-500"><i class="fa-solid fa-heart mr-1 animate-pulse"></i> ${team.hp} / 10 HP</span>`;
+                } else {
+                    hearts = `<span class="text-xs text-slate-500 font-bold"><i class="fa-solid fa-skull mr-1"></i> ตกรอบ</span>`;
+                }
+
+                container.innerHTML += `
+                    <div class="border rounded-2xl p-3 flex flex-col justify-between transition-all duration-300 ${activeClass} ${deadOpacity}">
+                        <div class="flex justify-between items-center">
+                            <span class="text-xs font-bold text-slate-200 truncate max-w-[100px]">${team.name}</span>
+                            ${hearts}
+                        </div>
+                        <div class="w-full bg-slate-800 h-2 rounded-full mt-2 overflow-hidden">
+                            <div class="bg-rose-500 h-full transition-all duration-300" style="width: ${hpPercent}%"></div>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        // จัดการเทิร์นสลับฝั่งตอบโจทย์แบทเทิ้ล
+        function nextBattleTurn() {
+            // ค้นหาทีมถัดไปที่ยังมีชีวิตอยู่
+            let loops = 0;
+            while (loops < gameState.teamCount) {
+                if (gameState.teams[gameState.activeTeamIdx].isAlive) {
+                    break;
+                }
+                gameState.activeTeamIdx = (gameState.activeTeamIdx + 1) % gameState.teamCount;
+                loops++;
+            }
+
+            // ตรวจเช็กว่าเหลือรอดเพียงทีมเดียวหรือไม่
+            const aliveTeams = gameState.teams.filter(t => t.isAlive);
+            if (aliveTeams.length === 1) {
+                finishBattleGame(aliveTeams[0]);
+                return;
+            }
+
+            // ตั้งชื่อความกระตือรือร้น
+            const currentTeam = gameState.teams[gameState.activeTeamIdx];
+            document.getElementById('battle-active-team-name').innerText = currentTeam.name;
+
+            // รีเซ็ตนาฬิกานับถอยหลังต่อข้อ
+            gameState.battleTimerLeft = gameState.battleTimerLimit;
+            document.getElementById('battle-timer-val').innerText = gameState.battleTimerLeft;
+            
+            if (gameState.battleTimerId) clearInterval(gameState.battleTimerId);
+            gameState.battleTimerId = setInterval(() => {
+                gameState.battleTimerLeft--;
+                document.getElementById('battle-timer-val').innerText = gameState.battleTimerLeft;
+                if (gameState.battleTimerLeft <= 0) {
+                    clearInterval(gameState.battleTimerId);
+                    // หมดเวลา เลือดลด 1 HP
+                    handleBattleTimeout();
+                }
+            }, 1000);
+
+            // เจนโจทย์ (สุ่มเลือกระดับความยากอัตโนมัติคละกันเพื่อความเสมอภาค)
+            const randomDifficulty = ['easy', 'medium', 'hard'][Math.floor(Math.random() * 3)];
+            const q = generateMathQuestion(randomDifficulty);
+            gameState.currentQuestion = q;
+
+            document.getElementById('battle-question-text').innerText = q.questionText;
+            renderQuestionGraphic('battle-question-graphic', q.graphicData);
+
+            // ปลุกตัวเลือก
+            for (let i = 0; i < 4; i++) {
+                document.getElementById(`b-opt-text-${i}`).innerText = q.options[i];
+                const btn = document.getElementById(`b-opt-${i}`);
+                btn.className = "group bg-slate-900 hover:bg-slate-850 border-2 border-slate-800 hover:border-pink-500/60 p-5 rounded-2xl text-left transition duration-300 relative overflow-hidden flex items-center space-x-4";
+                btn.disabled = false;
+            }
+
+            updateBattleTeamCards();
+        }
+
+        function submitBattleAnswer(idx) {
+            clearInterval(gameState.battleTimerId);
+            const correct = (idx === gameState.currentQuestion.correctIdx);
+            
+            // ล็อกปุ่มป้องกันกดเบิ้ล
+            for (let i = 0; i < 4; i++) {
+                document.getElementById(`b-opt-${i}`).disabled = true;
+            }
+
+            if (correct) {
+                playSound('correct');
+                document.getElementById(`b-opt-${idx}`).className = "group bg-emerald-950/80 border-2 border-emerald-400 p-5 rounded-2xl text-left transition duration-300 relative overflow-hidden flex items-center space-x-4 shadow-[0_0_15px_rgba(16,185,129,0.4)]";
+                
+                // ตอบถูก -> โจมตีฝ่ายตรงข้าม
+                setTimeout(() => {
+                    openTargetSelectionModal();
+                }, 1000);
+            } else {
+                playSound('incorrect');
+                document.getElementById(`b-opt-${idx}`).className = "group bg-rose-950/80 border-2 border-rose-500 p-5 rounded-2xl text-left transition duration-300 relative overflow-hidden flex items-center space-x-4 shadow-[0_0_15px_rgba(239,68,68,0.4)]";
+                document.getElementById(`b-opt-${gameState.currentQuestion.correctIdx}`).className = "group bg-emerald-950/80 border-2 border-emerald-400 p-5 rounded-2xl text-left transition duration-300 relative overflow-hidden flex items-center space-x-4";
+                
+                // ตอบผิด -> เลือดลดเอง 1 HP
+                const activeTeam = gameState.teams[gameState.activeTeamIdx];
+                activeTeam.hp--;
+                if (activeTeam.hp <= 0) {
+                    activeTeam.hp = 0;
+                    activeTeam.isAlive = false;
+                }
+                
+                showFeedbackPopup(false, "เวทมนตร์ย้อนกลับ!", `ตอบผิด! ${activeTeam.name} สูญเสียพลังชีวิต 1 HP`);
+                
+                setTimeout(() => {
+                    advanceBattleTurn();
+                }, 1800);
+            }
+        }
+
+        // จัดการกรณีหมดเวลาตอบคำถามแบทเทิ้ล
+        function handleBattleTimeout() {
+            playSound('incorrect');
+            const activeTeam = gameState.teams[gameState.activeTeamIdx];
+            activeTeam.hp--;
+            if (activeTeam.hp <= 0) {
+                activeTeam.hp = 0;
+                activeTeam.isAlive = false;
+            }
+
+            // บล็อกตัวเลือก
+            for (let i = 0; i < 4; i++) {
+                document.getElementById(`b-opt-${i}`).disabled = true;
+            }
+
+            showFeedbackPopup(false, "เวลาหมดลงแล้ว!", `${activeTeam.name} ตอบไม่ทันกำหนด เสียพลังชีวิต 1 HP`);
+
+            setTimeout(() => {
+                advanceBattleTurn();
+            }, 1800);
+        }
+
+        // เปิดป๊อปอัพให้เลือกทีมตรงข้ามที่จะโจมตี
+        function openTargetSelectionModal() {
+            const listContainer = document.getElementById('target-buttons-list');
+            listContainer.innerHTML = "";
+
+            gameState.teams.forEach((team, idx) => {
+                // เลือกได้เฉพาะทีมอื่นที่ยังมีชีวิตอยู่
+                if (idx !== gameState.activeTeamIdx && team.isAlive) {
+                    listContainer.innerHTML += `
+                        <button onclick="executeBattleAttack(${idx})" 
+                            class="w-full py-4 bg-gradient-to-r from-pink-600 to-rose-600 hover:brightness-110 text-white font-bold rounded-2xl transition active:scale-95 shadow-md flex justify-between px-6">
+                            <span>💥 โจมตี ${team.name}</span>
+                            <span class="text-xs bg-black/20 px-2 py-0.5 rounded-full"><i class="fa-solid fa-heart"></i> ${team.hp} HP</span>
+                        </button>
+                    `;
+                }
+            });
+
+            showModal('modal-select-target');
+        }
+
+        function executeBattleAttack(targetIdx) {
+            closeModal('modal-select-target');
+            const targetTeam = gameState.teams[targetIdx];
+            targetTeam.hp--;
+            if (targetTeam.hp <= 0) {
+                targetTeam.hp = 0;
+                targetTeam.isAlive = false;
+            }
+
+            playSound('victory'); // เสียงดาเมจเวทมนตร์สำเร็จ
+            showFeedbackPopup(true, "โจมตีสำเร็จ!", `พลังเวทมนตร์หักล้าง HP ของ ${targetTeam.name} ลดลง 1 แต้ม!`);
+
+            setTimeout(() => {
+                advanceBattleTurn();
+            }, 1800);
+        }
+
+        // เลื่อนสิทธิ์ไปยังเทิร์นถัดไป
+        function advanceBattleTurn() {
+            gameState.activeTeamIdx = (gameState.activeTeamIdx + 1) % gameState.teamCount;
+            nextBattleTurn();
+        }
+
+        // จบการแข่งขันแบทเทิ้ลและมอบเกียรติบัตรพระราชวังแด่ผู้รอดชีวิต
+        function finishBattleGame(winningTeam) {
+            playSound('victory');
+            switchScreen('screen-certificate');
+
+            document.getElementById('cert-recipient-name').innerText = winningTeam.name;
+            document.getElementById('cert-mode-val').innerText = "ศึกแบทเทิ้ล (หลายทีม)";
+            document.getElementById('cert-description').innerText = "ประลองพลังเวทมนตร์คณิตศาสตร์ ป.4 อย่างกล้าหาญ เอาชนะและรอดชีวิตเป็นคนสุดท้ายของสังเวียนอย่างทรงเกียรติสูงสุด";
+            document.getElementById('cert-score-val').innerText = "ผู้ชนะเลิศอันดับ 1";
+            document.getElementById('cert-time-val').innerText = "สมบูรณ์การท้าทาย";
+        }
+
+        // ----------------------------------------------------
+        // RESTART SYSTEM - CLEAR ALL VARIABLES
+        // ----------------------------------------------------
+        function handleRestart() {
+            // เคลียร์ค่าเริ่มต้นทั้งหมดกลับไปหน้าใส่ชื่อ
+            playerName = "";
+            document.getElementById('player-name-input').value = "";
+            
+            if (gameState.timerId) clearInterval(gameState.timerId);
+            if (gameState.battleTimerId) clearInterval(gameState.battleTimerId);
+
+            gameState = {
+                mode: 'single',
+                difficulty: 'easy',
+                gameType: 'count20',
+                timeLimit: 120,
+                singleQuestionsMax: 20,
+                currentQuestionIdx: 0,
+                score: 0,
+                elapsedTime: 0,
+                timerId: null,
+                correctAnswersStreak: 0,
+                
+                battleTimerLimit: 45,
+                battleTimerLeft: 45,
+                battleTimerId: null,
+                teamCount: 3,
+                teams: [],
+                activeTeamIdx: 0,
+                lastAnsweredCorrectly: false,
+                currentQuestion: null
+            };
+
+            switchScreen('screen-login');
+        }
+    </script>
+</body>
+</html>
